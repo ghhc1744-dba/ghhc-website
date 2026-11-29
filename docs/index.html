@@ -5,7 +5,9 @@
 </style>
 <style>
   body.gallery-open { overflow: hidden; }
-  #gallery-modal[hidden] { display: none; }
+  #gallery-modal { margin: 0; padding: 0; border: 0; width: 100%; height: 100%; max-width: none; max-height: none; background: transparent; }
+  #gallery-modal:not([open]) { display: none; }
+  #mission { scroll-margin-top: 7rem; }
   @media (max-width: 639px) {
     #gallery-modal {
       align-items: flex-start;
@@ -43,12 +45,10 @@
 
   gtag('config', 'G-Z90SJTTKPW');
 </script>
+</head>
 <body class="w-full h-full">
    <div id="banner-container">
    <div id="root" class="w-full h-full">
-      <style>astro-island,astro-slot,astro-static-slot{display:contents}</style>
-      <script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).only=e;window.dispatchEvent(new Event("astro:only"));})();</script><script>(()=>{var A=Object.defineProperty;var g=(i,o,a)=>o in i?A(i,o,{enumerable:!0,configurable:!0,writable:!0,value:a}):i[o]=a;var d=(i,o,a)=>g(i,typeof o!="symbol"?o+"":o,a);{let i={0:t=>m(t),1:t=>a(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(a(t)),5:t=>new Set(a(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>1/0*t},o=t=>{let[l,e]=t;return l in i?i[l](e):void 0},a=t=>t.map(o),m=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([l,e])=>[l,o(e)]));class y extends HTMLElement{constructor(){super(...arguments);d(this,"Component");d(this,"hydrator");d(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let c=this.querySelectorAll("astro-slot"),n={},h=this.querySelectorAll("template[data-astro-template]");for(let r of h){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("data-astro-template")||"default"]=r.innerHTML,r.remove())}for(let r of c){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("name")||"default"]=r.innerHTML)}let p;try{p=this.hasAttribute("props")?m(JSON.parse(this.getAttribute("props"))):{}}catch(r){let s=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(s+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${s}`,this.getAttribute("props"),r),r}let u;await this.hydrator(this)(this.Component,p,n,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});d(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),c.disconnect(),this.childrenConnectedCallback()},c=new MutationObserver(()=>{var n;((n=this.lastChild)==null?void 0:n.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});c.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}async start(){let e=JSON.parse(this.getAttribute("opts")),c=this.getAttribute("client");if(Astro[c]===void 0){window.addEventListener(`astro:${c}`,()=>this.start(),{once:!0});return}try{await Astro[c](async()=>{let n=this.getAttribute("renderer-url"),[h,{default:p}]=await Promise.all([import(this.getAttribute("component-url")),n?import(n):()=>()=>{}]),u=this.getAttribute("component-export")||"default";if(!u.includes("."))this.Component=h[u];else{this.Component=h;for(let f of u.split("."))this.Component=this.Component[f]}return this.hydrator=p,this.hydrate},e,this)}catch(n){console.error(`[astro-island] Error hydrating ${this.getAttribute("component-url")}`,n)}}attributeChangedCallback(){this.hydrate()}}d(y,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",y)}})();</script>
-      <astro-island uid="2l5Y9i" component-url="/_astro/Router.D-6Y-OQ9.js" component-export="default" renderer-url="/_astro/client.BBNn9gTp.js" props="{}" client="only" before-hydration-url="/_astro/astro_scripts/before-hydration.js.DWHK0bmq.js" opts="{&quot;name&quot;:&quot;AppRouter&quot;,&quot;value&quot;:&quot;react&quot;}">
          <div class="min-h-screen bg-[#F9F9F7] overflow-clip selection:bg-primary/20 selection:text-foreground" data-dynamic="ref">
             <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm">
                <div class="site-header-inner max-w-[100rem] mx-auto px-8 py-6">
@@ -121,7 +121,7 @@
                            <h2 class="font-heading text-4xl md:text-6xl text-foreground mb-8 leading-tight">Dedicated to providing compassionate care with dignity.</h2>
                            <p class="font-paragraph text-xl text-foreground/70 leading-relaxed mb-8">Golden Heart Home Care is more than a facility; it is a sanctuary. We are dedicated to providing compassionate, high-quality care in a comfortable home setting where every resident is treated like family.</p>
                            <div class="flex flex-col md:flex-row gap-8 border-t border-primary/20 pt-8">
-                              <div>
+                              <div id="mission">
                                  <h3 class="font-heading text-2xl text-foreground mb-2">Our Mission</h3>
                                  <p class="font-paragraph text-foreground/70">To provide compassionate, personalized care with dignity, respect, and warmth.</p>
                               </div>
@@ -393,7 +393,6 @@
                         </div>
                      </div>
                      <div class="relative h-full min-h-[400px] lg:min-h-[600px] w-full rounded-3xl overflow-hidden shadow-2xl" style="opacity: 1; transform: none;">
-                        <div class="relative h-full min-h-[400px] lg:min-h-[600px] w-full rounded-3xl overflow-hidden shadow-2xl" style="opacity: 1; transform: none;">
                         <div class="absolute inset-0 bg-cover bg-center flex items-center justify-center" style="background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('./files/san-diego-map.jpeg');  background-size: 110% 110%; background-position: center; background-repeat: no-repeat;">
                            <div class="text-center p-8 relative z-10">
                               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin w-12 h-12 text-white mx-auto mb-4 animate-bounce">
@@ -458,49 +457,75 @@
                </div>
             </footer>
          </div>
-         <div id="gallery-modal" hidden class="fixed inset-0 z-[100] flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="gallery-title" aria-describedby="gallery-description">
+         <dialog id="gallery-modal" class="fixed inset-0 z-[100] flex items-center justify-center" aria-modal="true" aria-labelledby="gallery-title" aria-describedby="gallery-description">
             <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" data-gallery-close></div>
             <div class="relative z-10 flex flex-col overflow-hidden bg-white shadow-2xl" style="width: min(4200px, 100vw); height: min(100vh, 1200px);">
                <div class="flex items-center justify-between border-b border-black/10 px-5 py-4 sm:px-7">
                   <div>
                      <h2 id="gallery-title" class="font-heading text-3xl text-foreground">Our Gallery</h2>
-                     <p id="gallery-description" class="font-paragraph text-sm text-foreground/60">Explore photos from Golden Heart Home Care.</p>
+                     <p id="gallery-description" class="font-paragraph text-sm text-foreground/60">Explore photos from Golden Heart Home Care. Use Tab to move through the gallery controls and Escape to close.</p>
                   </div>
-                  <button type="button" data-gallery-close class="rounded-full p-2 text-foreground/70 transition-colors hover:bg-primary/10 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary" aria-label="Close gallery">
+                  <button type="button" data-gallery-close class="rounded-full p-2 text-foreground/70 transition-colors hover:bg-primary/10 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary" aria-label="Close gallery" autofocus>
                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
                   </button>
                </div>
                <div class="min-h-0 flex-1 overflow-auto bg-[#F4F4F4] p-2 sm:p-4">
                   <iframe class="h-full min-h-[500px] w-full rounded-lg bg-white" title="Golden Heart Home Care photo gallery" src="https://drive.google.com/embeddedfolderview?id=1fQHObS9KSIKdIh7F4qDzI0qUaZLPCeyO#grid" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
                </div>
+               <div class="flex items-center justify-between gap-4 border-t border-black/10 px-5 py-4">
+                  <a href="https://drive.google.com/drive/folders/1fQHObS9KSIKdIh7F4qDzI0qUaZLPCeyO" target="_blank" rel="noopener noreferrer" class="text-primary underline focus:ring-2 focus:ring-primary">Open gallery in a new tab</a>
+                  <button type="button" data-gallery-close class="rounded-full px-4 py-2 text-foreground focus:ring-2 focus:ring-primary">Close gallery</button>
+               </div>
             </div>
-         </div>
-      </astro-island>
+         </dialog>
+   </div>
    </div>
    <script>
       (() => {
          const modal = document.getElementById('gallery-modal');
          const links = document.querySelectorAll('#gallery-link, [data-gallery-link]');
          const closeButton = modal.querySelector('button[data-gallery-close]');
+         const lastCloseButton = modal.querySelectorAll('button[data-gallery-close]')[1];
          const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
          const mobileNavigation = document.getElementById('mobile-navigation');
          let previousFocus;
 
          const closeGallery = () => {
-            modal.hidden = true;
-            document.body.classList.remove('gallery-open');
-            previousFocus?.focus();
+            modal.close();
          };
 
-         links.forEach((link) => link.addEventListener('click', (event) => {
+         modal.addEventListener('close', () => {
+            document.body.classList.remove('gallery-open');
+            const focusTarget = previousFocus?.getClientRects().length
+               ? previousFocus
+               : (mobileMenuToggle?.getClientRects().length ? mobileMenuToggle : document.getElementById('gallery-link'));
+            focusTarget?.focus({ preventScroll: true });
+         });
+
+         modal.addEventListener('keydown', (event) => {
+            if (event.key !== 'Tab') return;
+            if (event.shiftKey && document.activeElement === closeButton) {
+               event.preventDefault();
+               lastCloseButton.focus();
+            } else if (!event.shiftKey && document.activeElement === lastCloseButton) {
+               event.preventDefault();
+               closeButton.focus();
+            }
+         });
+
+         links.forEach((link) => {
+            link.setAttribute('aria-haspopup', 'dialog');
+            link.setAttribute('aria-controls', 'gallery-modal');
+            link.addEventListener('click', (event) => {
             event.preventDefault();
+            previousFocus = mobileNavigation?.contains(link) ? mobileMenuToggle : link;
             if (mobileNavigation) mobileNavigation.hidden = true;
             if (mobileMenuToggle) mobileMenuToggle.setAttribute('aria-expanded', 'false');
-            previousFocus = document.activeElement;
-            modal.hidden = false;
+            modal.showModal();
             document.body.classList.add('gallery-open');
             closeButton.focus();
-         }));
+            });
+         });
 
          mobileMenuToggle?.addEventListener('click', () => {
             const isOpen = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
@@ -513,9 +538,6 @@
          }));
 
          modal.querySelectorAll('[data-gallery-close]').forEach((element) => element.addEventListener('click', closeGallery));
-         document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && !modal.hidden) closeGallery();
-         });
       })();
    </script>
 </body>
